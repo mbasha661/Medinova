@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEDINOVA - Pharmacy Student App</title>
+    <style>
+        /* CSS Variables for Theme Management */
+        :root {
+            --bg-color: #ffffff;
+            --bg-secondary: #f0f7ff; /* Very light blue */
+            --text-primary: #0f172a; /* Dark Navy */
+            --text-secondary: #475569; /* Slate */
+            
+            /* Blue Themes for different sections */
+            --theme-primary: #1e3a8a; /* Deep Blue */
+            --theme-light: #3b82f6; /* Standard Blue */
+            --theme-accent: #60a5fa; /* Light Blue */
+            --theme-hover: #2563eb;
+            
+            /* Specific Section Themes */
+            --theme-notes: #2563eb; /* Royal Blue */
+            --theme-peer: #0891b2; /* Cyan/Teal Blue */
+            --theme-ai: #4f46e5;   /* Indigo Blue */
+            --theme-lang: #0e7490; /* Dark Cyan */
+            
+            --border-radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* --- Header Section --- */
+        header {
+            background: linear-gradient(135deg, var(--theme-primary), var(--theme-light));
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .tagline {
+            font-size: 1rem;
+            font-weight: 300;
+            opacity: 0.9;
+            background-color: rgba(255, 255, 255, 0.2);
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        /* --- Navigation Bar (Back Button) --- */
+        .nav-bar {
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            background-color: white;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            color: var(--theme-primary);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+
+        .back-btn:hover {
+            background-color: var(--bg-secondary);
+        }
+
+        .page-title {
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        /* --- Main Container --- */
+        main {
+            flex: 1;
+            padding: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* --- Utility: Hiding/Showing Sections --- */
+        section {
+            display: none; /* Hidden by default */
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        section.active {
+            display: block; /* Show active section */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- 1. Main Menu (Home) Grid --- */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .menu-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 180px;
+        }
+
+        .menu-card h3 {
+            margin-top: 1rem;
+            font-size: 1.2rem;
+            color: var(--text-primary);
+        }
+
+        .icon-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Specific Theme Styling for Menu Cards */
+        .card-notes { border-color: var(--theme-notes); }
+        .card-notes .icon-circle { background-color: var(--theme-notes); }
+        .card-notes:hover { background-color: #eff6ff; transform: translateY(-5px); }
+
+        .card-peer { border-color: var(--theme-peer); }
+        .card-peer .icon-circle { background-color: var(--theme-peer); }
+        .card-peer:hover { background-color: #ecfeff; transform: translateY(-5px); }
+
+        .card-ai { border-color: var(--theme-ai); }
+        .card-ai .icon-circle { background-color: var(--theme-ai); }
+        .card-ai:hover { background-color: #eef2ff; transform: translateY(-5px); }
+
+        .card-lang { border-color: var(--theme-lang); }
+        .card-lang .icon-circle { background-color: var(--theme-lang); }
+        .card-lang:hover { background-color: #cffafe; transform: translateY(-5px); }
+
+        /* --- Resource Pages (List Views) --- */
+        .resource-list {
+            list-style: none;
+        }
+
+        .resource-item {
+            background-color: white;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .resource-item:hover {
+            background-color: var(--bg-secondary);
+            padding-left: 1.5rem;
+        }
+
+        .resource-item:last-child {
+            border-bottom: none;
+        }
+
+        /* --- Sub-Sections (Books, Notes, PPTs Tabs) --- */
+        .tabs-container {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 0.8rem;
+            border: none;
+            border-radius: var(--border-radius);
+            background-color: #e2e8f0;
+            color: var(--text-secondary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tab-btn.active {
+            background-color: var(--theme-notes); /* Default to notes theme */
+            color: white;
+        }
+
+        .content-area {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            min-height: 200px;
+        }
+
+        .syllabus-item {
+            padding: 0.8rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .file-icon {
+            color: var(--theme-light);
+        }
+
+        /* --- Chat Interfaces --- */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 60vh;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        .chat-header {
+            padding: 1rem;
+            background-color: var(--bg-secondary);
+            font-weight: 600;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background-color: #f8fafc;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        .msg-received {
+            background-color: white;
+            border: 1px solid #e2e8f0;
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+        }
+
+        .msg-sent {
+            background-color: var(--theme-primary);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+        }
+
+        .chat-input-area {
+            padding: 1rem;
+            background-color: white;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 25px;
+            outline: none;
+        }
+
+        .send-btn {
+            background-color: var(--theme-primary);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* --- Multilingual Page --- */
+        .lang-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .lang-card {
+            background-color: white;
+            padding: 1.5rem;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--border-radius);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .lang-card:hover {
+            border-color: var(--theme-lang);
+            background-color: #ecfeff;
+            transform: scale(1.05);
+        }
+
+        /* --- Toast Notification --- */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 4px;
+            padding: 16px;
+            position: fixed;
+            z-index: 100;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            font-size: 17px;
+        }
+
+        #toast.show {
+            visibility: visible;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+        @keyframes fadein {
+            from {bottom: 0; opacity: 0;}
+            to {bottom: 30px; opacity: 1;}
+        }
+
+        @keyframes fadeout {
+            from {bottom: 30px; opacity: 1;}
+            to {bottom: 0; opacity: 0;}
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            .menu-card { min-height: 140px; }
+            .chat-container { height: 70vh; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>MEDINOVA</h1>
+        <div class="tagline">Designed specifically for pharmacy students</div>
+    </header>
+
+    <!-- Navigation Bar (Dynamic) -->
+    <div class="nav-bar" id="nav-bar" style="display: none;">
+        <button class="back-btn" onclick="goBack()">
+            <span>&#8592;</span> Back
+        </button>
+        <div class="page-title" id="page-title">Page Title</div>
+        <div style="width: 60px;"></div> <!-- Spacer to center title -->
+    </div>
+
+    <main>
+        <!-- SECTION 1: HOME MENU -->
+        <section id="home" class="active">
+            <div class="menu-grid">
+                
+                <!-- Option 1 -->
+                <div class="menu-card card-notes" onclick="navigateTo('resources-list', 'Noted, Books & PPTs')">
+                    <div class="icon-circle">📚</div>
+                    <h3>NOTED, BOOKS AND PPTS</h3>
+                </div>
+
+                <!-- Option 2 -->
+                <div class="menu-card card-peer" onclick="navigateTo('peer-chat', 'Peer Doubt Solving')">
+                    <div class="icon-circle">💬</div>
+                    <h3>PEER DOUBT SOLVING</h3>
+                </div>
+
+                <!-- Option 3 -->
+                <div class="menu-card card-ai" onclick="navigateTo('ai-chat', 'AI Helper')">
+                    <div class="icon-circle">🤖</div>
+                    <h3>AI HELPER</h3>
+                </div>
+
+                <!-- Option 4 -->
+                <div class="menu-card card-lang" onclick="navigateTo('languages', 'Multilingual Feature')">
+                    <div class="icon-circle">🌍</div>
+                    <h3>MULTILINGUAL FEATURE</h3>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 2: RESOURCES LIST (D.Pharm, B.Pharm, etc.) -->
+        <section id="resources-list">
+            <ul class="resource-list">
+                <li class="resource-item" onclick="openCourse('D.Pharm')">
+                    <span>1. D.Pharm Books and Notes</span>
+                    <span>&#8250;</span>
+                </li>
+                <li class="resource-item" onclick="openCourse('B.Pharm')">
+                    <span>2. B.Pharm Books and Notes</span>
+                    <span>&#8250;</span>
+                </li>
+                <li class="resource-item" onclick="openCourse('Pharm.D')">
+                    <span>3. Pharm.D Books and Notes</span>
+                    <span>&#8250;</span>
+                </li>
+                <li class="resource-item" onclick="openCourse('M.Pharm')">
+                    <span>4. M.Pharm Books and Notes</span>
+                    <span>&#8250;</span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- SECTION 3: COURSE DETAIL (Books, Notes, PPTs Tabs) -->
+        <section id="course-detail">
+            <div class="tabs-container">
+                <button class="tab-btn active" onclick="switchTab('books')">Books</button>
+                <button class="tab-btn" onclick="switchTab('notes')">Notes</button>
+                <button class="tab-btn" onclick="switchTab('ppts')">PPTs</button>
+            </div>
+            
+            <div id="content-display" class="content-area">
+                <!-- Dynamic Content loads here -->
+            </div>
+        </section>
+
+        <!-- SECTION 4: PEER DOUBT SOLVING CHAT -->
+        <section id="peer-chat">
+            <div class="chat-container">
+                <div class="chat-header">Peer Discussion Group</div>
+                <div class="chat-messages" id="peer-messages">
+                    <div class="message msg-received">Hey! Does anyone have notes for Pharmacology?</div>
+                    <div class="message msg-received">Check the D.Pharm notes section!</div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" class="chat-input" id="peer-input" placeholder="Ask a doubt...">
+                    <button class="send-btn" onclick="sendMessage('peer')">&#10148;</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: AI HELPER CHAT -->
+        <section id="ai-chat">
+            <div class="chat-container">
+                <div class="chat-header">MEDINOVA AI Assistant</div>
+                <div class="chat-messages" id="ai-messages">
+                    <div class="message msg-received">Hello! I am your AI Pharmacy Assistant. Ask me any doubts regarding drugs, prescriptions, or syllabus.</div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" class="chat-input" id="ai-input" placeholder="Ask AI...">
+                    <button class="send-btn" style="background-color: var(--theme-ai);" onclick="sendMessage('ai')">&#10148;</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: MULTILINGUAL FEATURE -->
+        <section id="languages">
+            <div style="text-align: center; margin-bottom: 1.5rem; color: var(--text-secondary);">
+                Select a language to translate the app content:
+            </div>
+            <div class="lang-grid">
+                <div class="lang-card" onclick="selectLanguage('English')">English</div>
+                <div class="lang-card" onclick="selectLanguage('Hindi')">Hindi</div>
+                <div class="lang-card" onclick="selectLanguage('Tamil')">Tamil</div>
+                <div class="lang-card" onclick="selectLanguage('Malayalam')">Malayalam</div>
+                <div class="lang-card" onclick="selectLanguage('Telugu')">Telugu</div>
+                <div class="lang-card" onclick="selectLanguage('Kannada')">Kannada</div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Toast Notification Element -->
+    <div id="toast">Language set to </div>
+
+    <script>
+        // --- State Management ---
+        const historyStack = ['home']; // To handle back navigation
+        let currentCourse = '';
+        let currentTab = 'books';
+
+        // --- Navigation Logic ---
+        function navigateTo(sectionId, title) {
+            // Hide current section
+            document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+            
+            // Show new section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update Header
+            document.getElementById('nav-bar').style.display = 'flex';
+            document.getElementById('page-title').innerText = title;
+
+            // Push to history
+            historyStack.push(sectionId);
+        }
+
+        function goBack() {
+            if (historyStack.length > 1) {
+                const currentId = historyStack.pop();
+                document.getElementById(currentId).classList.remove('active');
+                
+                const prevId = historyStack[historyStack.length - 1];
+                document.getElementById(prevId).classList.add('active');
+
+                // Update Title based on previous page
+                updateTitleForPage(prevId);
+            }
+            
+            if (historyStack.length === 1) {
+                document.getElementById('nav-bar').style.display = 'none';
+            }
+        }
+
+        function updateTitleForPage(pageId) {
+            let title = "MEDINOVA";
+            switch(pageId) {
+                case 'home': 
+                    document.getElementById('nav-bar').style.display = 'none'; 
+                    return;
+                case 'resources-list': title = "Noted, Books & PPTs"; break;
+                case 'course-detail': title = currentCourse; break;
+                case 'peer-chat': title = "Peer Doubt Solving"; break;
+                case 'ai-chat': title = "AI Helper"; break;
+                case 'languages': title = "Multilingual Feature"; break;
+            }
+            document.getElementById('page-title').innerText = title;
+        }
+
+        // --- Resource Logic ---
+        function openCourse(courseName) {
+            currentCourse = courseName;
+            switchTab('books'); // Default tab
+            navigateTo('course-detail', courseName);
+        }
+
+        function switchTab(tabName) {
+            currentTab = tabName;
+            
+            // Update tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Render Content based on Course and Tab
+            const contentDiv = document.getElementById('content-display');
+            let htmlContent = '';
+
+            // Mock Syllabus Data Generator
+            const subjects = [
+                "Pharmaceutics", 
+                "Pharmaceutical Chemistry", 
+                "Pharmacology", 
+                "Pharmacognosy", 
+                "Biochemistry", 
+                "Hospital Pharmacy"
+            ];
+
+            htmlContent += `<h3 style="margin-bottom:1rem; color:var(--theme-primary)">${tabName.toUpperCase()} for ${currentCourse}</h3>`;
+            
+            if(subjects.length > 0) {
+                subjects.forEach(sub => {
+                    htmlContent += `
+                        <div class="syllabus-item">
+                            <span class="file-icon">${getFileIcon(tabName)}</span>
+                            <div>
+                                <strong>${sub}</strong>
+                                <div style="font-size:0.8rem; color:#64748b;">${currentCourse} • ${tabName}</div>
+                            </div>
+                        </div>
+                    `;
+                });
+            } else {
+                htmlContent += `<p>No content available yet.</p>`;
+            }
+
+            contentDiv.innerHTML = htmlContent;
+        }
+
+        function getFileIcon(type) {
+            if(type === 'books') return '📖';
+            if(type === 'notes') return '📝';
+            if(type === 'ppts') return '📽️';
+            return '📄';
+        }
+
+        // --- Chat Logic ---
+        function sendMessage(type) {
+            const inputId = type + '-input';
+            const messagesId = type + '-messages';
+            const input = document.getElementById(inputId);
+            const messageText = input.value.trim();
+
+            if (messageText === "") return;
+
+            const messagesDiv = document.getElementById(messagesId);
+
+            // Add User Message
+            const userMsg = document.createElement('div');
+            userMsg.className = 'message msg-sent';
+            userMsg.innerText = messageText;
+            messagesDiv.appendChild(userMsg);
+            input.value = '';
+
+            // Scroll to bottom
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+
+            // Simulate Reply
+            setTimeout(() => {
+                const replyMsg = document.createElement('div');
+                replyMsg.className = 'message msg-received';
+                
+                if(type === 'ai') {
+                    replyMsg.innerText = "AI is analyzing your doubt: \"" + messageText + "\". Here is a verified explanation based on pharmacy guidelines...";
+                } else {
+                    replyMsg.innerText = "A peer student is typing...";
+                }
+                
+                messagesDiv.appendChild(replyMsg);
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            }, 1000);
+        }
+
+        // --- Multilingual Logic ---
+        function selectLanguage(lang) {
+            const toast = document.getElementById("toast");
+            toast.className = "show";
+            toast.innerText = "Language preference set to " + lang;
+            setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 3000);
+        }
+    </script>
+</body>
+</html>
